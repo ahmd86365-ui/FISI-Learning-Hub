@@ -49,7 +49,7 @@ for (const bank of flashcardBanks) {
   }
 }
 
-if (globalIds.size !== 3160) failures.push(`expected 3160 globally unique card ids, received ${globalIds.size}`)
+if (globalIds.size !== 3116) failures.push(`expected 3116 globally unique card ids, received ${globalIds.size}`)
 
 if (failures.length) {
   console.error(failures.join('\n'))

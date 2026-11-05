@@ -11,6 +11,9 @@ import { LeitungssystemeDiagrams } from './LeitungssystemeDiagrams'
 import { SozialversicherungOverview } from './SozialversicherungOverview'
 import { TroubleshootingProcessFlow } from './TroubleshootingProcessFlow'
 import { NetworkTopologyDiagram } from './NetworkTopologyDiagram'
+import { CompilerVsInterpreterComparison } from './CompilerVsInterpreterComparison'
+import { CPlusPlusPipelineDiagram } from './CPlusPlusPipelineDiagram'
+import { JavaExecutionPipelineDiagram } from './JavaExecutionPipelineDiagram'
 
 /**
  * Registry of reusable visual illustrations, keyed by the string a Topic's
@@ -31,4 +34,7 @@ export const illustrationRegistry: Record<string, ComponentType> = {
   'sozialversicherung-overview': SozialversicherungOverview,
   'troubleshooting-process-flow': TroubleshootingProcessFlow,
   'network-topology-diagram': NetworkTopologyDiagram,
+  'compiler-interpreter-comparison': CompilerVsInterpreterComparison,
+  'c-cpp-pipeline': CPlusPlusPipelineDiagram,
+  'java-execution-pipeline': JavaExecutionPipelineDiagram,
 }

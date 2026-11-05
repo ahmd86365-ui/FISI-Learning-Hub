@@ -10,10 +10,10 @@ import { digitaltechnikTopic } from './itGrundlagen/digitaltechnik'
 import { elektrotechnikTopic } from './itGrundlagen/elektrotechnik'
 import { bildgroesseTopic } from './itGrundlagen/bildgroesse'
 import { audiogroesseTopic } from './itGrundlagen/audiogroesse'
-import { einstiegTopic } from './java/einstieg'
-import { variablenDeklarationTopic } from './java/variablenDeklaration'
-import { variablenRechnenTopic } from './java/variablenRechnen'
-import { variablenUebungenTopic } from './java/variablenUebungen'
+import { javaTopics } from './java'
+
+
+
 import { netzwerktechnikTopics } from './netzwerktechnik/course'
 import { linuxTopics } from './linux/course'
 import { wirtschaftssektorenTopic } from './wiso/wirtschaftssektoren'
@@ -130,7 +130,7 @@ const javaModule: Module = {
     'Einstieg in die Java-Programmierung: Grundgerüst, Variablen, Datentypen und Rechenoperatoren – mit Schreibtischtests und eigenen Programmierübungen.',
   icon: Code2,
   order: 2,
-  topics: [einstiegTopic, variablenDeklarationTopic, variablenRechnenTopic, variablenUebungenTopic],
+  topics: javaTopics,
 }
 
 /** Netzwerktechnik — rebuilt solely from Netzwerktechnik-Neu. */
