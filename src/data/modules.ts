@@ -11,6 +11,8 @@ import { elektrotechnikTopic } from './itGrundlagen/elektrotechnik'
 import { bildgroesseTopic } from './itGrundlagen/bildgroesse'
 import { audiogroesseTopic } from './itGrundlagen/audiogroesse'
 import { javaTopics } from './java'
+import { umlModule } from './uml'
+import { kiModule } from './ki'
 
 
 
@@ -127,7 +129,7 @@ const javaModule: Module = {
   subjectSlug: 'it',
   title: 'Java',
   description:
-    'Einstieg in die Java-Programmierung: Grundgerüst, Variablen, Datentypen und Rechenoperatoren – mit Schreibtischtests und eigenen Programmierübungen.',
+    'Kompletter Java-Grundlagenkurs (b01–b05): Einstieg & Syntax, Variablen & Datentypen, Rechenregeln & Modulo, Objekte & Javadoc, Ein-/Ausgabe (printf, BufferedReader), Strings & Unicode sowie Kontrollstrukturen (for & while).',
   icon: Code2,
   order: 2,
   topics: javaTopics,
@@ -273,6 +275,8 @@ export const modules: Module[] = [
   netzwerktechnikModule,
   linuxModule,
   htmlCssModule,
+  umlModule,
+  kiModule,
   wisoModule,
   itEnglishGrundlagenModule,
   technicalEnglishFisiModule,

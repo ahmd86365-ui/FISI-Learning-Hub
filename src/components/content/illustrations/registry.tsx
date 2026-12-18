@@ -11,9 +11,22 @@ import { LeitungssystemeDiagrams } from './LeitungssystemeDiagrams'
 import { SozialversicherungOverview } from './SozialversicherungOverview'
 import { TroubleshootingProcessFlow } from './TroubleshootingProcessFlow'
 import { NetworkTopologyDiagram } from './NetworkTopologyDiagram'
-import { CompilerVsInterpreterComparison } from './CompilerVsInterpreterComparison'
-import { CPlusPlusPipelineDiagram } from './CPlusPlusPipelineDiagram'
-import { JavaExecutionPipelineDiagram } from './JavaExecutionPipelineDiagram'
+import { JavaSyntaxAnatomyDiagram } from './JavaSyntaxAnatomyDiagram'
+import { JavaTypeConversionDiagram } from './JavaTypeConversionDiagram'
+import { JavaObjectMethodDiagram } from './JavaObjectMethodDiagram'
+import { JavaLoopFlowDiagram } from './JavaLoopFlowDiagram'
+import { UmlUseCaseWaschmaschineDiagram } from './UmlUseCaseWaschmaschineDiagram'
+import { UmlUseCaseRelationsDiagram } from './UmlUseCaseRelationsDiagram'
+import { UmlActivityNotationDiagram } from './UmlActivityNotationDiagram'
+import { UmlClassFeuerzeugDiagram } from './UmlClassFeuerzeugDiagram'
+import { UmlClassRelationshipsDiagram } from './UmlClassRelationshipsDiagram'
+import { UmlInheritanceVersicherungDiagram } from './UmlInheritanceVersicherungDiagram'
+import { KiNeuronComparisonDiagram } from './KiNeuronComparisonDiagram'
+import { KiFestivalNeuronDiagram } from './KiFestivalNeuronDiagram'
+import { KiSlopeRoadAnalogyDiagram } from './KiSlopeRoadAnalogyDiagram'
+import { KiErrorParabolaDiagram } from './KiErrorParabolaDiagram'
+import { KiLearningCurveDiagram } from './KiLearningCurveDiagram'
+import { KiTrainingLoopOverfittingDiagram } from './KiTrainingLoopOverfittingDiagram'
 
 /**
  * Registry of reusable visual illustrations, keyed by the string a Topic's
@@ -34,7 +47,20 @@ export const illustrationRegistry: Record<string, ComponentType> = {
   'sozialversicherung-overview': SozialversicherungOverview,
   'troubleshooting-process-flow': TroubleshootingProcessFlow,
   'network-topology-diagram': NetworkTopologyDiagram,
-  'compiler-interpreter-comparison': CompilerVsInterpreterComparison,
-  'c-cpp-pipeline': CPlusPlusPipelineDiagram,
-  'java-execution-pipeline': JavaExecutionPipelineDiagram,
+  'java-syntax-anatomy': JavaSyntaxAnatomyDiagram,
+  'java-type-conversion': JavaTypeConversionDiagram,
+  'java-object-method-call': JavaObjectMethodDiagram,
+  'java-loop-flow': JavaLoopFlowDiagram,
+  'uml-use-case-waschmaschine': UmlUseCaseWaschmaschineDiagram,
+  'uml-use-case-relations': UmlUseCaseRelationsDiagram,
+  'uml-activity-notation': UmlActivityNotationDiagram,
+  'uml-class-feuerzeug': UmlClassFeuerzeugDiagram,
+  'uml-class-relationships': UmlClassRelationshipsDiagram,
+  'uml-inheritance-versicherung': UmlInheritanceVersicherungDiagram,
+  'ki-neuron-comparison': KiNeuronComparisonDiagram,
+  'ki-festival-neuron': KiFestivalNeuronDiagram,
+  'ki-slope-road-analogy': KiSlopeRoadAnalogyDiagram,
+  'ki-error-parabola': KiErrorParabolaDiagram,
+  'ki-learning-curve': KiLearningCurveDiagram,
+  'ki-training-loop-overfitting': KiTrainingLoopOverfittingDiagram,
 }

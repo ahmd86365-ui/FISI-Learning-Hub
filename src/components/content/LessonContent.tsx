@@ -25,39 +25,61 @@ const headingSizes = {
 } as const
 
 /**
- * Parses markdown links like [Title](url) and inline code `code` within text strings,
- * rendering them as clickable <a> tags or <code> badges.
+ * Parses markdown links [Title](url), inline code `code`, and **bold** text
+ * within lesson strings without touching single asterisks (e.g. multiplication
+ * or UML multiplicities).
  */
-function renderInlineFormattedText(text: string): ReactNode {
-  // Regex to match markdown links [label](url)
-  const linkRegex = /\[(.*?)\]\((.*?)\)/g
+function renderInlineFormattedText(text: string, inheritColor = false): ReactNode {
+  const tokenRegex = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g
   const parts: ReactNode[] = []
   let lastIndex = 0
   let match: RegExpExecArray | null
 
-  while ((match = linkRegex.exec(text)) !== null) {
+  while ((match = tokenRegex.exec(text)) !== null) {
     if (match.index > lastIndex) {
       parts.push(text.slice(lastIndex, match.index))
     }
-    const label = match[1]
-    const url = match[2]
-    const isExternal = url.startsWith('http://') || url.startsWith('https://')
-    const isDoc = url.endsWith('.pdf') || url.endsWith('.html') || url.endsWith('.md')
 
-    parts.push(
-      <a
-        key={match.index}
-        href={url}
-        target={isExternal || isDoc ? '_blank' : undefined}
-        rel={isExternal ? 'noopener noreferrer' : undefined}
-        className="inline-flex items-center gap-1.5 font-medium text-brand-600 underline underline-offset-2 transition-colors hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300"
-      >
-        {isDoc && <FileText className="h-3.5 w-3.5 shrink-0 opacity-70" />}
-        <span>{label}</span>
-        {isExternal && <ExternalLink className="h-3 w-3 shrink-0 opacity-60" />}
-      </a>
-    )
-    lastIndex = linkRegex.lastIndex
+    if (match[1] !== undefined && match[2] !== undefined) {
+      const label = match[1]
+      const url = match[2]
+      const isExternal = url.startsWith('http://') || url.startsWith('https://')
+      const isDoc = url.endsWith('.pdf') || url.endsWith('.html') || url.endsWith('.md')
+
+      parts.push(
+        <a
+          key={match.index}
+          href={url}
+          target={isExternal || isDoc ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          className="inline-flex items-center gap-1.5 font-medium text-brand-600 underline underline-offset-2 transition-colors hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300"
+        >
+          {isDoc && <FileText className="h-3.5 w-3.5 shrink-0 opacity-70" />}
+          <span>{label}</span>
+          {isExternal && <ExternalLink className="h-3 w-3 shrink-0 opacity-60" />}
+        </a>
+      )
+    } else if (match[3] !== undefined) {
+      parts.push(
+        <code
+          key={match.index}
+          className="rounded bg-ink-100 px-1.5 py-0.5 font-mono text-[0.875em] font-medium text-ink-900 dark:bg-ink-800 dark:text-ink-100"
+        >
+          {match[3]}
+        </code>
+      )
+    } else if (match[4] !== undefined) {
+      parts.push(
+        <strong
+          key={match.index}
+          className={inheritColor ? 'font-semibold' : 'font-semibold text-ink-900 dark:text-white'}
+        >
+          {renderInlineFormattedText(match[4], true)}
+        </strong>
+      )
+    }
+
+    lastIndex = tokenRegex.lastIndex
   }
 
   if (lastIndex < text.length) {
@@ -73,7 +95,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
       const Tag = `h${block.level}` as 'h2' | 'h3' | 'h4'
       return (
         <Tag className={`${headingSizes[block.level]} font-bold tracking-tight text-ink-900 dark:text-white`}>
-          {block.text}
+          {renderInlineFormattedText(block.text, true)}
         </Tag>
       )
     }
@@ -120,7 +142,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
                       key={j}
                       className="border-b border-ink-100 px-4 py-2.5 text-ink-600 dark:border-ink-800/60 dark:text-ink-300"
                     >
-                      {cell}
+                      {renderInlineFormattedText(cell)}
                     </td>
                   ))}
                 </tr>
@@ -152,7 +174,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
           {block.title && (
             <p className="mb-1.5 text-sm font-semibold text-ink-800 dark:text-ink-100">{block.title}</p>
           )}
-          <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">{block.text}</p>
+          <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">{renderInlineFormattedText(block.text)}</p>
         </div>
       )
 
@@ -173,7 +195,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
             {block.items.map((item, i) => (
               <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-ink-700 dark:text-ink-200">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500 dark:text-brand-400" aria-hidden="true" />
-                {renderInlineFormattedText(item)}
+                <span>{renderInlineFormattedText(item)}</span>
               </li>
             ))}
           </ul>
@@ -187,7 +209,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             {block.title ?? 'Zusatzwissen'}
           </p>
-          <p className="text-sm leading-relaxed text-violet-900/80 dark:text-violet-200/80">{block.text}</p>
+          <p className="text-sm leading-relaxed text-violet-900/80 dark:text-violet-200/80">{renderInlineFormattedText(block.text, true)}</p>
         </div>
       )
 
@@ -244,7 +266,7 @@ function Callout({
       <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
       <div>
         <p className="text-sm font-semibold">{label}</p>
-        <p className="mt-0.5 text-sm leading-relaxed opacity-90">{text}</p>
+        <p className="mt-0.5 text-sm leading-relaxed opacity-90">{renderInlineFormattedText(text, true)}</p>
       </div>
     </div>
   )

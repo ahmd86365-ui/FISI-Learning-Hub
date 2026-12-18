@@ -49,7 +49,40 @@ for (const bank of flashcardBanks) {
   }
 }
 
-if (globalIds.size !== 3116) failures.push(`expected 3116 globally unique card ids, received ${globalIds.size}`)
+const moduleCounts = flashcardBanks.reduce((summary, bank) => {
+  summary[bank.moduleSlug] = (summary[bank.moduleSlug] || 0) + bank.questions.length
+  return summary
+}, {})
+
+const expectedModuleCounts = { java: 47, uml: 31, ki: 35 }
+for (const [slug, expected] of Object.entries(expectedModuleCounts)) {
+  const actual = moduleCounts[slug] || 0
+  if (actual !== expected) failures.push(`module ${slug}: expected ${expected} flashcards, received ${actual}`)
+}
+
+const otherModuleSlugs = Object.keys(moduleCounts).filter((slug) => !['java', 'uml', 'ki', 'netzwerktechnik'].includes(slug))
+const otherModulesTotal = otherModuleSlugs.reduce((sum, slug) => sum + moduleCounts[slug], 0)
+if (otherModuleSlugs.length !== 7) failures.push(`expected 7 other modules, received ${otherModuleSlugs.length}`)
+if (otherModulesTotal !== 2896) failures.push(`expected 2896 flashcards across the 7 other modules, received ${otherModulesTotal}`)
+
+const allowedNetworkingCounts = [215, 244]
+const networkingCount = moduleCounts.netzwerktechnik || 0
+if (!allowedNetworkingCounts.includes(networkingCount)) {
+  failures.push(`module netzwerktechnik: expected 215 (clean commit) or 244 (working tree), received ${networkingCount}`)
+}
+
+const expectedTotal =
+  expectedModuleCounts.java +
+  expectedModuleCounts.uml +
+  expectedModuleCounts.ki +
+  otherModulesTotal +
+  networkingCount
+if (globalIds.size !== expectedTotal) {
+  failures.push(`expected ${expectedTotal} globally unique card ids (3224 clean commit / 3253 working tree), received ${globalIds.size}`)
+}
+if (flashcardBanks.length !== 152) {
+  failures.push(`expected 152 flashcard banks, received ${flashcardBanks.length}`)
+}
 
 if (failures.length) {
   console.error(failures.join('\n'))

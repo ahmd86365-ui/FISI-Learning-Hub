@@ -9,7 +9,6 @@ export type ExerciseClassification = 'knowledge-covered' | 'knowledge-migrated' 
  * from silently moving a future scenario into Lernkarten.
  */
 const practicalTextExerciseIds = new Set([
-  'ex-java-01-ihk-1', 'ex-java-01-ihk-2', 'ex-java-01-ihk-3', 'ex-java-01-ihk-4', 'ex-java-01-ihk-5',
   'itt-mainboard-q16',
   'itt-speicher-rechnen-q1', 'itt-speicher-rechnen-q2', 'itt-speicher-rechnen-q3',
   'itt-raid-q1', 'itt-raid-q2',

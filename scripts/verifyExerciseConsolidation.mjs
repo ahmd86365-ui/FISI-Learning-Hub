@@ -65,7 +65,7 @@ for (const { topic } of lessons) {
   if (topic.exercises.length > 0 && practicalCount === 0) report.lessonsWhereUebungenSectionWasRemoved += 1
 }
 
-if (report.lessonsAudited !== 135) failures.push(`Expected 135 lessons, found ${report.lessonsAudited}`)
+if (report.lessonsAudited !== 152) failures.push(`Expected 152 lessons, found ${report.lessonsAudited}`)
 if (report.totalExercisesFound !== report.exercisesAlreadyCoveredByLernkarten + report.exercisesNewlyMigratedIntoLernkarten + report.practicalExercisesKept) {
   failures.push('Exercise classification totals do not add up')
 }
